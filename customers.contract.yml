@@ -1,0 +1,16 @@
+dataset: customers
+owner: product-team@data-contracts.com
+description: All active customers of our product.
+
+columns:
+  - name: id
+    description: Unique ID in ...
+    data_type: VARCHAR
+    foo: bar
+  - name: size
+    data_type: VARCHAR
+    optional: true
+  - name: created
+    data_type: TIMESTAMP
+  - name: distance
+    data_type: INTEGER
