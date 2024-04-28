@@ -9,7 +9,6 @@ columns:
     foo: bar
   - name: size
     data_type: VARCHAR
-    optional: true
   - name: created
     data_type: TIMESTAMP
   - name: distance
