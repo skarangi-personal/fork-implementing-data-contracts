@@ -6,9 +6,15 @@ columns:
   - name: id
     description: Unique ID in ...
     data_type: VARCHAR
-    foo: bar
+    checks:
+      - type: no_missing_values
+      - type: no_duplicate_values
   - name: size
     data_type: VARCHAR
+    checks:
+      - type: invalid_count
+        valid_values: ['S', 'M', 'L']
+        must_be_less_than: 10
   - name: created
     data_type: TIMESTAMP
   - name: distance
