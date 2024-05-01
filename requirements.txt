@@ -1,4 +1,3 @@
-psycopg2==2.9
 pyyaml==6.0
 soda-core==3.3.2
 soda-core-contracts==3.3.2
