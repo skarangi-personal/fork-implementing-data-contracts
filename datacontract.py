@@ -3,9 +3,10 @@
 import sys
 sys.path.append("lib/")
 
-from data_contract import to_atlas_schema
+from data_contract import *
 
-# from soda.contracts.contract import Contract
+import yaml
+from soda.contracts.contract import Contract
 from pprint import pprint
 
 # Or, parse myself and create using the init function or from_yaml_str
@@ -16,26 +17,28 @@ from pprint import pprint
 
 # pprint(contract.checks[0].columns)
 
-
-
-
-import yaml
-import psycopg2
-
 with open("./customers.contract.yml", "r") as stream:
-    contract = yaml.safe_load(stream)
+    contents = stream.read()
+    contract = yaml.safe_load(contents)
+    soda_contract = Contract.from_yaml_str(contents)
 
 print(
     f'Successfully parsed the `{contract["dataset"]}` contract, which is owned by `{contract["owner"]}`.')
 
-columns = [f"{c['name']} {c['data_type']}" for c in contract["columns"]]
-table_creation = f"""
-schema "public" {{}}
+pprint(soda_contract.dataset)
 
-table {contract["dataset"]} {{
-    {', '.join(columns)}
-}}
-"""
+# import psycopg2
+
+
+
+# columns = [f"{c['name']} {c['data_type']}" for c in contract["columns"]]
+# table_creation = f"""
+# schema "public" {{}}
+
+# table {contract["dataset"]} {{
+#     {', '.join(columns)}
+# }}
+# """
 # print(table_creation)
 
 # columns = [f"{c['name']} {c['data_type']}" for c in contract["columns"]]
@@ -60,8 +63,15 @@ table {contract["dataset"]} {{
 
 # Create a table from the data contract
 
-atlas_schema = to_atlas_schema(contract)
-schema_file = 'schema.hcl'
-with open(schema_file, 'w') as writer:
-    writer.write(atlas_schema)
-    print(f'Written Atlas schema of `{contract["dataset"]}` data contract to `{schema_file}`')
+# atlas_schema = to_atlas_schema(contract)
+# schema_file = 'schema.hcl'
+# with open(schema_file, 'w') as writer:
+#     writer.write(atlas_schema)
+#     print(f'Written Atlas schema of `{contract["dataset"]}` data contract to `{schema_file}`')
+
+# protobuf_schema = to_protobuf(contract)
+# proto_file = 'v1/customers.proto'
+# with open(proto_file, 'w') as writer:
+#     writer.write(protobuf_schema)
+#     print(f'Written Protobuf schema of `{contract["dataset"]}` data contract to `{proto_file}`')
+#
