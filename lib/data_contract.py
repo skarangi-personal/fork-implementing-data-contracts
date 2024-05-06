@@ -1,6 +1,5 @@
 def to_atlas_schema(contract):
-    hcl = f"""
-schema "public" {{}}
+    hcl = f"""schema "public" {{}}
 
 table "{contract["dataset"]}" {{
     schema = schema.public

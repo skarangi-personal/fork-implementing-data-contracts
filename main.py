@@ -63,15 +63,15 @@ pprint(soda_contract.dataset)
 
 # Create a table from the data contract
 
-# atlas_schema = to_atlas_schema(contract)
-# schema_file = 'schema.hcl'
-# with open(schema_file, 'w') as writer:
-#     writer.write(atlas_schema)
-#     print(f'Written Atlas schema of `{contract["dataset"]}` data contract to `{schema_file}`')
+atlas_schema = to_atlas_schema(contract)
+schema_file = 'schema.hcl'
+with open(schema_file, 'w') as writer:
+    writer.write(atlas_schema)
+    print(f'Written Atlas schema of `{contract["dataset"]}` data contract to `{schema_file}`')
 
-# protobuf_schema = to_protobuf(contract)
-# proto_file = 'v1/customers.proto'
-# with open(proto_file, 'w') as writer:
-#     writer.write(protobuf_schema)
-#     print(f'Written Protobuf schema of `{contract["dataset"]}` data contract to `{proto_file}`')
-#
+protobuf_schema = to_protobuf(contract)
+proto_file = 'v1/customers.proto'
+with open(proto_file, 'w') as writer:
+    writer.write(protobuf_schema)
+    print(f'Written Protobuf schema of `{contract["dataset"]}` data contract to `{proto_file}`')
+
