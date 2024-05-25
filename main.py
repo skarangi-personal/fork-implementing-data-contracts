@@ -75,3 +75,9 @@ with open(proto_file, 'w') as writer:
     writer.write(protobuf_schema)
     print(f'Written Protobuf schema of `{contract["dataset"]}` data contract to `{proto_file}`')
 
+datacontract_cli_schema = to_datacontract_cli(contract)
+datacontract_cli_file = 'datacontractcli/customers.yaml'
+with open(datacontract_cli_file, 'w') as writer:
+    yaml.dump(datacontract_cli_schema, writer)
+    print(f'Written datacontract CLI schema of `{contract["dataset"]}` data contract to `{datacontract_cli_file}`')
+

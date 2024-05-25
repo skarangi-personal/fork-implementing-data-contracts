@@ -1,21 +1,25 @@
 dataset: customers
 owner: product-team@data-contracts.com
 description: All active customers of our product.
+version: 1
 
 columns:
   - name: id
-    description: Unique ID in ...
+    description: Unique ID for each customer
     data_type: VARCHAR
     checks:
       - type: no_missing_values
       - type: no_duplicate_values
   - name: size
+    description: The customers t-shirt size
     data_type: VARCHAR
     checks:
       - type: invalid_count
         valid_values: ['S', 'M', 'L']
         must_be_less_than: 1
   - name: created
+    description: The timestamp at which the customer object was created
     data_type: TIMESTAMP
   - name: distance
+    description: The distance the customer is from our shop
     data_type: INTEGER

@@ -1,3 +1,5 @@
+import yaml
+
 def to_atlas_schema(contract):
     hcl = f"""schema "public" {{}}
 
@@ -16,7 +18,7 @@ table "{contract["dataset"]}" {{
 protobuf_type_map = {
     "varchar": "string",
     "integer": "int64",
-    # proto doesn't have a timestamp field, so we'll just
+    # protobuf doesn't have a timestamp field, so we'll just
     # use string for this example
     "timestamp": "string",
 }
@@ -29,3 +31,40 @@ def to_protobuf(contract):
     
     proto += "}"
     return proto
+
+def to_datacontract_cli(contract):
+    data = dict(
+        dataContractSpecification = '0.9.3',
+        id = contract["dataset"],
+        info = dict (
+            title = contract["dataset"],
+            version = str(contract["version"]),
+            description = contract["description"],
+            owner = contract["owner"],
+        ),
+        servers = dict(
+            workshop = dict(
+                type = 'postgres',
+                host = 'localhost',
+                port = 5432,
+                database = 'postgres',
+                schema = 'public',
+            ),
+        ),
+        models = dict()
+    )
+
+    fields = dict()
+    for column in contract["columns"]:
+        fields[column["name"]] = dict(
+            description = column["description"],
+            type = column["data_type"].lower()
+        )
+
+    data["models"][contract["dataset"]] = {
+        'fields': fields,
+        'description': contract["description"],
+    }
+    
+
+    return data
