@@ -11,7 +11,7 @@ columns:
       - type: no_missing_values
       - type: no_duplicate_values
   - name: size
-    description: The customers t-shirt size
+    description: The customer's t-shirt size
     data_type: VARCHAR
     checks:
       - type: invalid_count
