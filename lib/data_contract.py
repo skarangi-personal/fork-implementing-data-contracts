@@ -40,7 +40,7 @@ def to_datacontract_cli(contract):
             title = contract["dataset"],
             version = str(contract["version"]),
             description = contract["description"],
-            owner = contract["owner"],
+            owner = contract["owner"]["email"],
         ),
         servers = dict(
             workshop = dict(

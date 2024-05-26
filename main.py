@@ -6,12 +6,10 @@ sys.path.append("lib/")
 from data_contract import *
 
 import yaml
-from soda.contracts.contract import Contract
 
 with open("./customers.contract.yml", "r") as stream:
     contents = stream.read()
     contract = yaml.safe_load(contents)
-    soda_contract = Contract.from_yaml_str(contents)
 
 print(
     f'Successfully parsed the `{contract["dataset"]}` contract, which is owned by `{contract["owner"]}`.')

@@ -1,5 +1,6 @@
 dataset: customers
-owner: product-team@data-contracts.com
+owner:
+  email: product-team@data-contracts.com
 description: All active customers of our product.
 version: 1
 
@@ -23,3 +24,9 @@ columns:
   - name: distance
     description: The distance the customer is from our shop
     data_type: INTEGER
+
+checks:
+- type: metric_expression
+  metric: retention_period
+  expression_sql: COUNT(CASE WHEN created < NOW() - interval '1 year' THEN 1 END)
+  must_be: 0

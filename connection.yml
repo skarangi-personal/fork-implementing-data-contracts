@@ -1,5 +1,7 @@
- type: postgres
- host: localhost
- database: postgres
- username: postgres
- password: secret
+name: local_postgres
+type: postgres
+connection:
+  host: localhost
+  database: postgres
+  username: postgres
+  password: secret
