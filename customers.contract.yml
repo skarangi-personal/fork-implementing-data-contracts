@@ -3,6 +3,9 @@ owner:
   email: product-team@data-contracts.com
 description: All active customers of our product.
 version: 1
+retention:
+  policy: customer
+  timestamp: created
 
 columns:
   - name: id
@@ -28,5 +31,5 @@ columns:
 checks:
 - type: metric_expression
   metric: retention_policy
-  expression_sql: COUNT(CASE WHEN created < NOW() - interval '3 year' THEN 1 END)
+  expression_sql: COUNT(CASE WHEN created < NOW() - interval '3 years' THEN 1 END)
   must_be: 0
