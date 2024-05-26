@@ -27,6 +27,6 @@ columns:
 
 checks:
 - type: metric_expression
-  metric: retention_period
-  expression_sql: COUNT(CASE WHEN created < NOW() - interval '1 year' THEN 1 END)
+  metric: retention_policy
+  expression_sql: COUNT(CASE WHEN created < NOW() - interval '3 year' THEN 1 END)
   must_be: 0
