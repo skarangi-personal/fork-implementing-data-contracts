@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  postgres:
+    container_name: postgres
+    image: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: public
+      PGDATA: /data/postgres
+      PGUSER: postgres # Required for health check
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready" ]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    volumes:
+      - ./initdb.d/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - postgres
+
+  postgres_pace:
+    container_name: postgres_pace
+    image: postgres
+    environment:
+      POSTGRES_USER: pace
+      POSTGRES_PASSWORD: pace
+      PGDATA: /data/postgres
+      PGUSER: pace # Required for health check
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    ports:
+      - "5431:5432"
+    networks:
+      - postgres_pace
+
+  pace_app:
+    depends_on:
+      postgres_pace:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    container_name: pace
+    image: ${IMAGE:-ghcr.io/getstrm/pace:latest-alpha}
+    pull_policy: ${PULL_POLICY:-always}
+    volumes:
+      - ./pace/:/app/config/
+
+    ports:
+      - "8080:8080" # Spring Boot
+      - "9090:9090" # Envoy JSON / gRPC Proxy
+      - "50051:50051" # gRPC
+    networks:
+      - postgres_pace
+      - postgres
+
+networks:
+  postgres_pace:
+    name: postgres_pace
+    driver: bridge
+  postgres:
+    name: postgres
+    driver: bridge
