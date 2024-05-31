@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://postgres_pace:5431/pace
+    url: jdbc:postgresql://postgres_pace:5432/pace
     hikari:
       username: pace
       password: pace
@@ -10,7 +10,7 @@ app:
   expose-application-exceptions: true
   processing-platforms:
     postgres:
-      - id: "sample-connection"
+      - id: "postgres"
         host-name: "postgres"
         port: 5432
         user-name: "postgres"

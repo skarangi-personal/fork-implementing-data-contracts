@@ -68,3 +68,50 @@ def to_datacontract_cli(contract):
     
 
     return data
+
+def to_pace(contract):
+    # The schema
+    fields = []
+    for column in contract["columns"]:
+        fields.append({
+            'name_parts': [column["name"]],
+            'type': column["data_type"].lower(),
+        })
+
+    # The access policies
+    conditions = []
+    for policy in contract["access"]:
+        conditions.append(dict(
+            principals = policy.get("principals", []),
+            condition = policy.get("condition")
+        ))
+
+    filters = [dict(
+        generic_filter = dict(
+            conditions = conditions
+        )
+    )]
+
+    return dict(
+        metadata = dict(
+            title = f"public.{contract['dataset']}",
+        ),
+        source = dict(
+            ref = dict(
+                integration_fqn = f"public.{contract['dataset']}",
+                platform = dict(
+                    id = "postgres",
+                    platform_type = "POSTGRES",
+                )
+            ),
+            fields = fields,
+        ),
+        rule_sets = [dict(
+            target = dict(
+                ref = dict(
+                    integration_fqn = f"public.{contract['dataset']}_view",
+                ),
+            ),
+            filters = filters,
+        )]
+    )
