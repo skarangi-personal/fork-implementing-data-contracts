@@ -35,9 +35,7 @@ services:
       interval: 2s
       timeout: 2s
       retries: 20
-    volumes:
-      - ./config/pg_hba.conf:/var/lib/postgres/pg_hba.conf
-    command: postgres -c listen_addresses='*' -c hba_file=/var/lib/postgres/pg_hba.conf
+    command: postgres -c listen_addresses='*'
     ports:
       - "5431:5432"
     networks:
