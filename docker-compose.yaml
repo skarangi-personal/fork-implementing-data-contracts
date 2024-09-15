@@ -3,7 +3,7 @@ version: '3.8'
 services:
   postgres:
     container_name: postgres
-    image: postgres
+    image: postgres:16.2
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: secret
@@ -24,7 +24,7 @@ services:
 
   postgres_pace:
     container_name: postgres_pace
-    image: postgres
+    image: postgres:16.2
     environment:
       POSTGRES_USER: pace
       POSTGRES_PASSWORD: pace
