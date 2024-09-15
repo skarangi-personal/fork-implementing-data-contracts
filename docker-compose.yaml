@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     container_name: postgres
@@ -14,7 +12,8 @@ services:
       test: [ "CMD-SHELL", "pg_isready" ]
       interval: 2s
       timeout: 2s
-      retries: 10
+      retries: 20
+    command: postgres -c listen_addresses='*'
     volumes:
       - ./initdb.d/init.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
@@ -28,13 +27,17 @@ services:
     environment:
       POSTGRES_USER: pace
       POSTGRES_PASSWORD: pace
+      POSTGRES_DB: pace
       PGDATA: /data/postgres
       PGUSER: pace # Required for health check
     healthcheck:
       test: ["CMD-SHELL", "pg_isready"]
       interval: 2s
       timeout: 2s
-      retries: 10
+      retries: 20
+    volumes:
+      - ./pg_hba.conf:/var/lib/postgres/pg_hba.conf
+    command: postgres -c listen_addresses='*' -c hba_file=/var/lib/postgres/pg_hba.conf
     ports:
       - "5431:5432"
     networks:
@@ -47,8 +50,7 @@ services:
       postgres:
         condition: service_healthy
     container_name: pace
-    image: ${IMAGE:-ghcr.io/getstrm/pace:latest-alpha}
-    pull_policy: ${PULL_POLICY:-always}
+    image: ghcr.io/getstrm/pace:latest-alpha
     volumes:
       - ./pace/:/app/config/
 
