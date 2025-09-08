@@ -2,3 +2,4 @@ pyyaml==6.0
 soda-core==3.3.5
 soda-core-contracts==3.3.5
 soda-core-postgres==3.3.5
+datacontract-cli[postgres]==0.10.35
