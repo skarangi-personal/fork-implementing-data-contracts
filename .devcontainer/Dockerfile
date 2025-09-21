@@ -21,11 +21,3 @@ ENV BUF_VERSION="1.57.0"
 RUN curl -sSL \
     "https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/buf-$(uname -s)-$(uname -m)" \
     -o "${BIN}/buf" && chmod +x "${BIN}/buf"
-
-# Install PACE CLI
-ENV PACE_VERSION="1.25.0"
-RUN curl -sSL -O \
-    "https://github.com/getstrm/cli/releases/download/v${PACE_VERSION}/pace_linux_amd64.tar.gz" && \
-    tar xzf pace_linux_amd64.tar.gz && \
-    mv pace "${BIN}/pace" && \
-    chmod +x "${BIN}/pace"

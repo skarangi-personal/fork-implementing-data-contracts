@@ -21,45 +21,6 @@ services:
     networks:
       - postgres
 
-  postgres_pace:
-    container_name: postgres_pace
-    image: postgres:16.2
-    environment:
-      POSTGRES_USER: pace
-      POSTGRES_PASSWORD: pace
-      POSTGRES_DB: pace
-      PGDATA: /data/postgres
-      PGUSER: pace # Required for health check
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready"]
-      interval: 2s
-      timeout: 2s
-      retries: 20
-    command: postgres -c listen_addresses='*'
-    ports:
-      - "5431:5432"
-    networks:
-      - postgres_pace
-
-  pace_app:
-    depends_on:
-      postgres_pace:
-        condition: service_healthy
-      postgres:
-        condition: service_healthy
-    container_name: pace
-    image: ghcr.io/getstrm/pace:latest-alpha
-    volumes:
-      - ./pace/:/app/config/
-
-    ports:
-      - "8080:8080" # Spring Boot
-      - "9090:9090" # Envoy JSON / gRPC Proxy
-      - "50051:50051" # gRPC
-    networks:
-      - postgres_pace
-      - postgres
-
   dev:
     container_name: dev
     build:
@@ -69,18 +30,12 @@ services:
       - .:/workspace:cached
     command: sleep infinity
     depends_on:
-      postgres_pace:
-        condition: service_healthy
       postgres:
         condition: service_healthy
     networks:
-      - postgres_pace
       - postgres
 
 networks:
-  postgres_pace:
-    name: postgres_pace
-    driver: bridge
   postgres:
     name: postgres
     driver: bridge
